@@ -4,9 +4,10 @@ NotebookLM スライド最適化ツール – FastAPI backend
 
 import base64
 import io
+import os
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pptx import Presentation
 
