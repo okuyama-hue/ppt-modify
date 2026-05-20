@@ -1,0 +1,166 @@
+/* ── App shell ── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+.header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 60%, #2563eb 100%);
+  color: #fff;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, .35);
+}
+.headerInner { max-width: 900px; margin: 0 auto; }
+.headerTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+}
+.headerSub {
+  font-size: .875rem;
+  opacity: .82;
+  margin-top: .35rem;
+}
+
+/* ── Main layout ── */
+.main {
+  max-width: 900px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Card ── */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1.1rem;
+  color: var(--text);
+}
+
+/* ── Upload grid ── */
+.uploadGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.uploadLabel {
+  font-size: .875rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+  color: var(--text);
+}
+
+/* ── Process button ── */
+.btnProcess {
+  width: 100%;
+  padding: .95rem 1rem;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .18s, transform .1s, opacity .18s;
+}
+.btnProcess:hover:not(:disabled) { background: var(--primary-hover); }
+.btnProcess:active:not(:disabled) { transform: scale(.99); }
+.btnProcess:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ── Progress ── */
+.progressWrap { margin-top: 1rem; }
+.progressLabel {
+  font-size: .825rem;
+  color: var(--muted);
+  margin-bottom: .4rem;
+}
+.progressLabel strong { color: var(--primary); }
+.progressTrack {
+  background: #e2e8f0;
+  border-radius: 999px;
+  height: 7px;
+  overflow: hidden;
+}
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, #60a5fa 100%);
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+
+/* ── Status ── */
+.status {
+  margin-top: .85rem;
+  padding: .7rem 1rem;
+  border-radius: 8px;
+  font-size: .875rem;
+}
+.statusSuccess {
+  background: var(--success-light);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+}
+.statusError {
+  background: var(--error-light);
+  color: var(--error);
+  border: 1px solid var(--error-border);
+}
+
+/* ── Guide / details ── */
+.detailsSummary {
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--text);
+  list-style: none;
+  user-select: none;
+  padding: 0;
+}
+.detailsSummary::-webkit-details-marker { display: none; }
+
+.guideBody {
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+  font-size: .875rem;
+  color: var(--muted);
+  line-height: 1.9;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.guideBody strong { color: var(--text); }
+.guideBody code {
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: .1em .4em;
+  font-size: .78rem;
+  font-family: 'Consolas', 'Menlo', monospace;
+  word-break: break-all;
+}
+.guideBody ol,
+.guideBody ul { padding-left: 1.4rem; display: flex; flex-direction: column; gap: .3rem; }
+
+/* ── Responsive ── */
+@media (max-width: 580px) {
+  .uploadGrid { grid-template-columns: 1fr; }
+  .headerTitle { font-size: 1.2rem; }
+}
